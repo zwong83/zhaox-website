@@ -1,0 +1,26 @@
+[
+  {
+    "canvasPixels": 282,
+    "canvasWidth": 282,
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "canvasPixels": 337,
+    "canvasWidth": 337,
+    "scrollWidth": 375,
+    "width": 375
+  },
+  {
+    "canvasPixels": 701,
+    "canvasWidth": 700.71875,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "canvasPixels": 767,
+    "canvasWidth": 766.734375,
+    "scrollWidth": 1440,
+    "width": 1440
+  }
+]

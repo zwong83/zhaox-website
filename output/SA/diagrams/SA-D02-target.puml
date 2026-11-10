@@ -1,0 +1,21 @@
+@startuml
+title SA-D02 To-Be | Résumé journey and release check
+start
+if (Flow?) then (visitor)
+  :Recruiter opens Home and reads positioning;
+  if (Résumé available in this version?) then (yes)
+    :Offer Download résumé as primary action;
+    :Recruiter activates the link and receives the file;
+  else (no)
+    :Explain unavailable status and offer About;
+  endif
+else (release)
+  :Owner and release operator check the candidate;
+  if (Public version confirmed and download opens?) then (yes)
+    :Record acceptance evidence for this version;
+  else (no)
+    :Resolve missing or invalid material before release;
+  endif
+endif
+stop
+@enduml

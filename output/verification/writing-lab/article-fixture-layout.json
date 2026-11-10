@@ -1,0 +1,34 @@
+[
+  {
+    "overflow": "auto",
+    "preScrollWidth": 6231,
+    "preWidth": 282,
+    "scrollWidth": 320,
+    "width": 320,
+    "wrap": "anywhere"
+  },
+  {
+    "overflow": "auto",
+    "preScrollWidth": 6231,
+    "preWidth": 337,
+    "scrollWidth": 375,
+    "width": 375,
+    "wrap": "anywhere"
+  },
+  {
+    "overflow": "auto",
+    "preScrollWidth": 6231,
+    "preWidth": 470,
+    "scrollWidth": 768,
+    "width": 768,
+    "wrap": "anywhere"
+  },
+  {
+    "overflow": "auto",
+    "preScrollWidth": 6231,
+    "preWidth": 790,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "wrap": "anywhere"
+  }
+]

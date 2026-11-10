@@ -1,0 +1,25 @@
+@startuml
+title SD-D02 To-Be | Release, replacement and withdrawal
+start
+if (Only a fixture or no file?) then (yes)
+  :Verify the local download or absence branch;
+  :Keep this version private;
+  stop
+endif
+:Prepare owner-confirmed public file;
+:Build and verify the candidate in restricted preview;
+if (Build, digest, open and content checks pass?) then (yes)
+  :Record artifact and file identity;
+else (no)
+  :Correct the candidate before any public action;
+  stop
+endif
+if (Owner authorizes public release?) then (yes)
+  :Authorized operator publishes the verified artifact;
+  :Check public download and content;
+  :If needed, restore or withdraw and verify public URLs;
+else (no)
+  :Keep the verified candidate private;
+endif
+stop
+@enduml

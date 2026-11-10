@@ -1,0 +1,13 @@
+@startuml
+title SD-D03 To-Be | Missing résumé preview
+actor Recruiter
+participant "Home static HTML" as Home
+participant "About route" as About
+Recruiter -> Home : Open a build with no PDF
+Home --> Recruiter : Explain status and show About action
+note over Recruiter, Home
+  No download anchor or PDF request.
+end note
+Recruiter -> About : Activate About
+About --> Recruiter : Read shared profile
+@enduml

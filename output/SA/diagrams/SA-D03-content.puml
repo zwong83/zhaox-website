@@ -1,0 +1,12 @@
+@startuml
+title SA-D03 To-Be | Content and release relationships
+class "Site release" as Release
+class "Professional profile" as Profile
+class "Résumé version" as Resume
+Release --> "1" Profile : presents
+Release --> "0..1" Resume : delivers
+note right of Resume
+  Owner confirms what is public.
+  Release operator verifies delivery.
+end note
+@enduml

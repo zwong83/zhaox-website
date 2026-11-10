@@ -1,0 +1,13 @@
+@startuml
+title SA-D01 As-Is | Recruiter entry and gap
+start
+:Recruiter opens Home;
+:Read positioning and engineering focus;
+if (Choose current primary action?) then (Projects)
+  :See the empty portfolio state;
+else (About)
+  :Read the profile;
+endif
+:No résumé download is available (GAP-01);
+stop
+@enduml

@@ -1,0 +1,110 @@
+.introRow {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  align-items: end;
+  gap: 3rem;
+}
+.introNote { max-width: 25rem; color: var(--color-muted); font-size: 1rem; line-height: 1.85; }
+.catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+.experimentCard { display: block; height: 100%; overflow: hidden; border: 1px solid #4c4d70; border-radius: 1.25rem; background: #0a0f1c; }
+.experimentCard:hover, .experimentCard:focus-visible { border-color: #a092ec; box-shadow: 0 14px 45px -25px #7361e577; }
+.cardVisual { position: relative; overflow: hidden; height: 17rem; background: radial-gradient(ellipse at 60% 70%, #37246144, transparent 70%), #070b16; border-bottom: 1px solid #46516c55; }
+.cardVisual > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cardVisual > span { position: absolute; z-index: 1; top: 1.5rem; left: 1.5rem; color: #aaa7d8; font: 400 0.625rem var(--font-mono); letter-spacing: 0.1em; }
+.cardVisual > .visualLabel { top: auto; bottom: 1.5rem; text-transform: uppercase; color: #8c9eb8; font-size: 0.5625rem; }
+.cardCopy { padding: 1.75rem 2rem 2rem; }
+.cardTitle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cardTitle h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 620; letter-spacing: -0.04em; }
+.cardTitle > span { color: #aaa2eb; font-size: 1.5rem; }
+.cardCopy > p { margin-top: 0.875rem; max-width: 27rem; color: var(--color-muted); font-size: 0.875rem; line-height: 1.75; }
+.cardAction { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 1.75rem; font-size: 0.8125rem; color: #c6b6ff; }
+.labNote { display: flex; align-items: baseline; gap: 0.625rem; margin-top: 1.75rem; max-width: 54rem; color: var(--color-muted); font-size: 0.75rem; line-height: 1.8; }
+.experimentPage { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6rem); }
+.experimentPage > div > nav { font-size: 0.8125rem; }
+.experimentHeader { margin-top: 2.5rem; }
+.experimentHeader h1 { font-size: clamp(2.5rem, 5.5vw, 4.75rem); }
+.experimentHeader > p:last-child { max-width: 44rem; margin-bottom: 2.25rem; }
+.workbench { overflow: hidden; border: 1px solid #56577e; border-radius: 1.25rem; background: #0a101e; box-shadow: 0 18px 60px -38px #4a44a644; }
+.canvasStage { position: relative; height: clamp(20rem, 37vw, 31rem); background: radial-gradient(ellipse at 65% 70%, #16476635, transparent 65%), radial-gradient(ellipse at 30% 40%, #56259b35, transparent 70%), #050a16; }
+.canvas { display: block; width: 100%; height: 100%; }
+.stageTop, .stageBottom { position: absolute; inset: 1.5rem 1.75rem auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; pointer-events: none; color: #b5a6e6; font: 400 0.625rem var(--font-mono); letter-spacing: 0.13em; }
+.stageBottom { inset: auto 1.75rem 1.5rem; color: #8e9cb8; font-size: 0.5625rem; }
+.canvasFallback { position: absolute; inset: 30% 10% auto; text-align: center; color: var(--color-muted); font-size: 0.875rem; line-height: 1.7; }
+.controls { border-top: 1px solid #404b655c; padding: 1.75rem; background: #101726b3; }
+.controlGrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+.control { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; gap: 0.875rem; color: #c5cddd; font-size: 0.8125rem; }
+.control > span { display: flex; justify-content: space-between; gap: 0.75rem; }
+.control output { color: #a99ce5; font: 400 0.6875rem var(--font-mono); }
+.control input { width: 100%; min-width: 0; min-height: 2.75rem; accent-color: #a78bfa; cursor: pointer; }
+.control select, .simulationBar select { min-width: 0; width: 100%; min-height: 2.75rem; padding: 0.625rem 0.75rem; border: 1px solid #58637d; border-radius: 0.5rem; color: #e5e7eb; background: #0b1120; font-size: 0.8125rem; }
+.controlFooter { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.controlGrid + .controlFooter { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #404b655c; }
+.status { max-width: 39rem; font-size: 0.8125rem; line-height: 1.75; color: #b7c2d8; }
+.status strong { color: #e2dcfa; font-weight: 500; }
+.actions { display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.workbench button { cursor: pointer; }
+.workbench button:disabled, .workbench select:disabled, .workbench input:disabled { cursor: not-allowed; opacity: 0.45; }
+.resetButton { min-height: 2.75rem; padding: 0.625rem 0.875rem; border-radius: 0.5rem; color: #b9aecf; font-size: 0.8125rem; }
+.resetButton:hover { background: #ffffff0a; color: #e5e7eb; }
+.simulationBar { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.25rem 1.75rem; border-bottom: 1px solid #404b655c; }
+.simulationBar > span { font-size: 0.625rem; }
+.simulationBar label { display: flex; align-items: center; gap: 0.75rem; color: var(--color-muted); font-size: 0.75rem; }
+.simulationBar select { width: auto; }
+.systemLayout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.graphStage { display: flex; flex-direction: column; justify-content: center; min-height: 25rem; background: radial-gradient(ellipse at 50% 45%, #24204b55, transparent 80%), #080e1b; }
+.systemGraph { display: block; width: 100%; }
+.graphNode rect { fill: #0f182a; stroke: #4a5874; stroke-width: 1.25; }
+.graphNode[data-active="true"] rect { fill: #261f48; stroke: #be9eff; stroke-width: 2; }
+.nodeTitle { fill: #e3dffa; font-size: 17px; font-weight: 600; }
+.nodeSubtitle { fill: #9caac3; font-size: 10px; }
+.activeNodeLabel { fill: #c2a5ff; font-size: 9px; font-family: var(--font-mono); letter-spacing: 1px; }
+.graphCaption { margin-top: -1rem; padding: 0 1.25rem 2rem; text-align: center; color: #95a4c0; font-size: 0.75rem; }
+.tracePanel { min-width: 0; border-left: 1px solid #404b655c; padding: 1.75rem; }
+.traceHeading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.traceHeading h2 { font-size: 0.875rem; font-weight: 600; }
+.traceHeading > span { color: #a597d1; font: 400 0.625rem var(--font-mono); }
+.traceEmpty { margin-top: 1.5rem; max-width: 16rem; color: #96a3ba; font-size: 0.875rem; line-height: 1.75; }
+.traceList { margin-top: 1.25rem; }
+.traceList li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; padding-block: 0.625rem; }
+.traceList li + li { border-top: 1px solid #404b6533; }
+.traceNumber { padding-top: 0.125rem; color: #817aab; font: 400 0.625rem var(--font-mono); }
+.traceList strong { color: #afb9ce; font-size: 0.8125rem; font-weight: 500; }
+.traceList p { margin-top: 0.25rem; color: #93a0b8; font-size: 0.75rem; line-height: 1.6; }
+.traceList li[aria-current] strong, .traceList li[aria-current] .traceNumber { color: #ceb9ff; }
+.traceList li[aria-current] p { color: #c1c9da; }
+@media (width < 64rem) {
+  .controlFooter { align-items: start; flex-direction: column; }
+  .systemLayout { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); }
+  .tracePanel { padding: 1.25rem; }
+}
+@media (width < 48rem) {
+  .introRow, .catalog { grid-template-columns: 1fr; }
+  .introRow { gap: 1.5rem; }
+  .introNote { max-width: 32rem; font-size: 0.9375rem; }
+  .catalog { margin-top: 2.5rem; }
+  .cardVisual { height: 15rem; }
+  .cardCopy { padding: 1.5rem; }
+  .controlGrid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .controls { padding: 1.25rem; }
+  .control { gap: 0.375rem; }
+  .stageTop { inset: 1.25rem 1.25rem auto; font-size: 0.5625rem; }
+  .stageBottom { inset: auto 1.25rem 1.25rem; font-size: 0.4375rem; }
+  .systemLayout { grid-template-columns: 1fr; }
+  .graphStage { min-height: 0; padding-block: 1.5rem 0; }
+  .graphCaption { margin-top: 0; }
+  .tracePanel { border-left: 0; border-top: 1px solid #404b655c; }
+  .simulationBar { align-items: start; flex-direction: column; gap: 1rem; padding: 1.25rem; }
+  .simulationBar label { width: 100%; justify-content: space-between; }
+  .simulationBar select { flex: 1; max-width: 12rem; }
+  .nodeTitle { font-size: 20px; }
+  .nodeSubtitle { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .experimentCard { transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+  .experimentCard:hover { transform: translateY(-3px); }
+}
+@media (forced-colors: active) {
+  .graphNode rect { fill: Canvas; stroke: CanvasText; }
+  .nodeTitle, .nodeSubtitle, .activeNodeLabel { fill: CanvasText; }
+  .graphNode[data-active="true"] rect { stroke: Highlight; }
+}

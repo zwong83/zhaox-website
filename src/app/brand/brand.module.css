@@ -1,0 +1,51 @@
+.section { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.sectionTitle { margin-bottom: 1.75rem; }
+.sectionTitle h2 { margin-top: 0.75rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.04em; }
+.logoGrid { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 1rem; }
+.logoPanel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 2.5rem 1.25rem; border: 1px solid #3f4565; border-radius: 1rem; background: radial-gradient(ellipse at 50% 0, #26204466, transparent 80%), #090d18; text-align: center; }
+.logoPanel p { font-size: 0.9375rem; }
+.logoPanel p span { display: block; max-width: 18rem; margin-top: 0.5rem; color: var(--color-muted); font-size: 0.8125rem; }
+.logoPanel a { font-size: 0.75rem; }
+.wordmarkPanel :global(.wordmark) { font-size: clamp(2.5rem, 5vw, 4rem); }
+.palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.75rem 1rem; }
+.palette li:first-child { grid-column: span 2; }
+.swatch { height: 5rem; border: 1px solid #ffffff26; border-radius: 0.75rem; }
+.palette strong { display: block; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 500; }
+.palette span { display: block; margin-top: 0.25rem; color: var(--color-muted); font: 400 0.625rem var(--font-mono); }
+.typeGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.typePanel { position: relative; padding: 2rem; border-block: 1px solid #3f4565; }
+.specimen { display: block; margin-bottom: 1rem; font-size: 5rem; letter-spacing: -0.07em; line-height: 1.1; }
+.typePanel h3 { font-size: 1rem; font-weight: 600; }
+.typePanel h3 span { font-size: 0.75rem; color: var(--color-muted); font-weight: 400; }
+.typePanel p { margin-block: 0.5rem 1.5rem; color: var(--color-muted); font-size: 0.8125rem; }
+.alphabet { font-size: 1.25rem; letter-spacing: 0.035em; line-height: 1.6; }
+.mono { font-family: var(--font-mono); }
+.applicationGrid { display: grid; grid-template-columns: 1.25fr 0.65fr 1fr; gap: 1.5rem; }
+.brandCard { position: relative; isolation: isolate; overflow: hidden; min-height: 17rem; border: 1px solid #655d95; border-radius: 1.125rem; perspective: 700px; background: radial-gradient(ellipse at 90% 80%, #2573d333, transparent 60%), #080c1c; }
+.brandSculpture { position: absolute; z-index: -2; right: 0.5rem; top: 0.5rem; color: #a09cff; font-size: 14rem; font-weight: 750; line-height: 1; transform: rotateY(-30deg) rotateZ(12deg); text-shadow: 3px 3px #5d54a5, 6px 6px #2e3978, 0 0 70px #7a5bec90; }
+.brandCard::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #030712dd, #03071244); }
+.brandCard > div { padding: 2rem; }
+.brandCard :global(.wordmark) { font-size: 2.25rem; }
+.brandCard p { margin-top: 1.5rem; font-size: 0.9375rem; line-height: 1.7; }
+.brandCard div > span { display: block; margin-top: 2rem; font: 400 0.5625rem var(--font-mono); letter-spacing: 0.15em; color: #a5b4fc; }
+.avatar { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem; text-align: center; }
+.avatar p { font-size: 0.875rem; }
+.avatar a { font-size: 0.75rem; }
+.terminal { overflow: hidden; border: 1px solid #43516b; border-radius: 1.125rem; background: #080e18; }
+.terminalBar { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #121b2b; font-size: 0.625rem; }
+.terminalBar span { color: #a78bfa; letter-spacing: 0.2em; }
+.terminal pre { padding: 1.5rem; overflow-x: auto; font: 400 0.75rem/1.8 var(--font-mono); }
+.purple { color: #c699ff; }
+.yellow { color: #e6d491; }
+.cyan { color: #81d9ef; }
+@media (width < 64rem) {
+  .applicationGrid { grid-template-columns: 1.4fr 1fr; }
+  .terminal { grid-column: 1 / -1; }
+}
+@media (width < 40rem) {
+  .logoGrid, .typeGrid, .applicationGrid { grid-template-columns: 1fr; }
+  .palette { grid-template-columns: repeat(2, 1fr); }
+  .palette li:first-child { grid-column: span 2; }
+  .typePanel { padding-inline: 1rem; }
+  .avatar { padding-block: 1.5rem; }
+}

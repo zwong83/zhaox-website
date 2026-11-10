@@ -1,0 +1,18 @@
+@startuml
+title SD-D01 To-Be | Home and same-release résumé delivery
+actor Recruiter
+participant "Home static HTML" as Home
+participant "Same-origin static assets" as Assets
+Recruiter -> Home : Open Home
+alt Build found and checked the candidate PDF
+  Home --> Recruiter : Positioning and primary résumé link
+  Recruiter -> Assets : Activate native download
+  Assets --> Recruiter : PDF from the same release
+else No candidate PDF
+  Home --> Recruiter : Availability text and About action
+end
+note over Home, Assets
+  One Next.js site and release.
+  No separate upload service or client-side file probe.
+end note
+@enduml

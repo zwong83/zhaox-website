@@ -1,0 +1,12 @@
+@startuml
+title SD-D04 To-Be | Profile and existing navigation
+start
+:Open Home and read shared positioning;
+:Choose route using desktop or keyboard-operated mobile navigation;
+if (Projects selected?) then (yes)
+  :Show no published cases and offer About;
+else (About or Contact)
+  :Open the selected existing page;
+endif
+stop
+@enduml

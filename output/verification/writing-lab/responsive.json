@@ -1,0 +1,114 @@
+[
+  {
+    "current": "page",
+    "heading": "Thoughts,made clear.",
+    "path": "/writing",
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "current": "page",
+    "heading": "Curiosity,made interactive.",
+    "path": "/lab",
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "current": "location",
+    "heading": "Signal field.",
+    "path": "/lab/signal-field",
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "current": "location",
+    "heading": "System sketch.",
+    "path": "/lab/system-sketch",
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "current": "page",
+    "heading": "Thoughts,made clear.",
+    "path": "/writing",
+    "scrollWidth": 375,
+    "width": 375
+  },
+  {
+    "current": "page",
+    "heading": "Curiosity,made interactive.",
+    "path": "/lab",
+    "scrollWidth": 375,
+    "width": 375
+  },
+  {
+    "current": "location",
+    "heading": "Signal field.",
+    "path": "/lab/signal-field",
+    "scrollWidth": 375,
+    "width": 375
+  },
+  {
+    "current": "location",
+    "heading": "System sketch.",
+    "path": "/lab/system-sketch",
+    "scrollWidth": 375,
+    "width": 375
+  },
+  {
+    "current": "page",
+    "heading": "Thoughts,made clear.",
+    "path": "/writing",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "current": "page",
+    "heading": "Curiosity,made interactive.",
+    "path": "/lab",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "current": "location",
+    "heading": "Signal field.",
+    "path": "/lab/signal-field",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "current": "location",
+    "heading": "System sketch.",
+    "path": "/lab/system-sketch",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "current": "page",
+    "heading": "Thoughts,made clear.",
+    "path": "/writing",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "current": "page",
+    "heading": "Curiosity,made interactive.",
+    "path": "/lab",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "current": "location",
+    "heading": "Signal field.",
+    "path": "/lab/signal-field",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "current": "location",
+    "heading": "System sketch.",
+    "path": "/lab/system-sketch",
+    "scrollWidth": 1440,
+    "width": 1440
+  }
+]
