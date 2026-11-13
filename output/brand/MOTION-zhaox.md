@@ -36,3 +36,12 @@
 最终结果：`node --test --test-reporter=dot tests/*.test.mjs` 全73项通过（原67项+动效6项）；`npm run lint`、`npm run typecheck`、最终 `npm run build` 均exit0。生产预览 `npm start` 绑定127.0.0.1:3000。`node tests/verify-writing-lab-http.mjs http://127.0.0.1:3000` 通过12路由/14客户端产物，草稿没有泄漏。
 
 最终浏览器核对：暂停/Enter恢复、手机Menu展开和Escape关闭正常；Home仅加载两个矢量Logo，Brand所有图片资源均为SVG；Brand在375宽度无溢出。截图 `home-desktop.jpg` / `home-mobile.jpg` 与 `responsive.json` 在上述证据目录。最终预览保留动态开启；未进行正式上线。
+
+
+## Approved avatar update
+
+- The owner selected the supplied cartoon digital portrait as the homepage Hero identity. Its exact JPG is stored at `public/brand/zhaox-ai-avatar.jpg`.
+- The portrait replaces the extruded X and its extra Canvas orbits. The image itself contains the approved light ring; the Canvas retains ambient particles and waves.
+- Next.js Image supplies responsive image variants. A feathered CSS mask blends its dark background; no facial regeneration or retouching is applied.
+- The shared scheduler now also drives small portrait translations and perspective tilts. This is image parallax, not a true 3D face mesh. Pause, reduced motion, visibility and offscreen policies apply to both layers.
+- The portrait is HTML content and remains visible if Canvas or JavaScript is unavailable. Brand wordmarks and favicon are outside this homepage update.

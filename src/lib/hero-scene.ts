@@ -14,15 +14,11 @@ export function projectPoint(point: Point, scale: number, cx: number, cy: number
   return { x: cx + point.x * scale * perspective, y: cy + point.y * scale * perspective };
 }
 
-// A concave silhouette extruded in Z, rendered as depth-sorted faces.
-const outline = [[-0.86, -1.12], [-0.35, -1.12], [0, -0.45], [0.43, -1.12], [0.94, -1.12], [0.28, 0], [0.94, 1.12], [0.4, 1.12], [0, 0.44], [-0.43, 1.12], [-0.94, 1.12], [-0.3, 0]];
-
 export function drawHeroScene(context: CanvasRenderingContext2D, width: number, height: number, time: number, pointer: ScenePointer) {
   context.clearRect(0, 0, width, height);
   const scale = Math.min(width * 0.225, height * 0.245);
   const cx = width * 0.53;
   const cy = height * 0.43 + Math.sin(time * 0.6) * 8;
-  const project = (point: Point) => projectPoint(point, scale, cx, cy);
   const glow = (x: number, y: number, radius: number, color: string) => {
     const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
     gradient.addColorStop(0, color); gradient.addColorStop(1, 'transparent');
@@ -57,51 +53,6 @@ export function drawHeroScene(context: CanvasRenderingContext2D, width: number, 
     });
   }
 
-  const ringPoint = (angle: number, ring: number) => rotatePoint(
-    { x: Math.cos(angle) * (1.85 + ring * 0.2), y: Math.sin(angle) * (1.85 + ring * 0.2), z: 0 },
-    1.08 + ring * 0.68 + pointer.y * 0.06, -0.25 + pointer.x * 0.1, -0.28 + ring * 0.8,
-  );
-  const drawOrbits = (front: boolean) => {
-    for (let ring = 0; ring < 2; ring++) {
-      for (let i = 0; i < 100; i++) {
-        const point = ringPoint(i / 100 * Math.PI * 2, ring);
-        if ((point.z > 0) !== front) continue;
-        const start = project(point), end = project(ringPoint((i + 1) / 100 * Math.PI * 2, ring));
-        context.beginPath(); context.moveTo(start.x, start.y); context.lineTo(end.x, end.y);
-        context.strokeStyle = ring ? (front ? '#7bdfff55' : '#7bdfff1f') : (front ? '#b5a4ff9c' : '#b5a4ff33');
-        context.lineWidth = ring ? 0.6 : 1; context.stroke();
-      }
-      const orbit = ringPoint(time * (ring ? -0.2 : 0.28) + ring * 2 + 0.8, ring);
-      if ((orbit.z > 0) === front) {
-        const p = project(orbit);
-        glow(p.x, p.y, 23, ring ? '#38d9ff80' : '#a184ffb0');
-        context.beginPath(); context.arc(p.x, p.y, 2.3, 0, Math.PI * 2); context.fillStyle = '#e7edff'; context.fill();
-      }
-    }
-  };
-  drawOrbits(false);
-
-  const transform = (x: number, y: number, z: number) => rotatePoint({ x, y, z }, -0.12 + pointer.y * 0.12, -0.38 + Math.sin(time * 0.28) * 0.2 + pointer.x * 0.22, 0.12 + Math.sin(time * 0.18) * 0.035);
-  const front = outline.map(([x, y]) => transform(x, y, 0.19));
-  const back = outline.map(([x, y]) => transform(x, y, -0.19));
-  const faces = outline.map((_, i) => ({ vertices: [front[i], front[(i + 1) % 12], back[(i + 1) % 12], back[i]], front: false }));
-  faces.push({ vertices: back, front: false }, { vertices: front, front: true });
-  faces.sort((a, b) => a.vertices.reduce((s, p) => s + p.z, 0) / a.vertices.length - b.vertices.reduce((s, p) => s + p.z, 0) / b.vertices.length);
-  for (const face of faces) {
-    const vertices = face.vertices.map(project);
-    context.beginPath(); vertices.forEach((p, i) => { if (i === 0) context.moveTo(p.x, p.y); else context.lineTo(p.x, p.y); }); context.closePath();
-    const gradient = context.createLinearGradient(cx - scale, cy - scale, cx + scale, cy + scale);
-    if (face.front) {
-      gradient.addColorStop(0, '#f1dbff'); gradient.addColorStop(0.25, '#a688fa'); gradient.addColorStop(0.48, '#7558d8'); gradient.addColorStop(0.5, '#b5acff'); gradient.addColorStop(0.72, '#4e65d9'); gradient.addColorStop(1, '#82d9ff');
-    } else {
-      gradient.addColorStop(0, '#7568c9'); gradient.addColorStop(0.5, '#342d74'); gradient.addColorStop(1, '#122c69');
-    }
-    context.shadowColor = '#8866ff'; context.shadowBlur = face.front ? 22 : 0;
-    context.fillStyle = gradient; context.fill(); context.shadowBlur = 0;
-    context.strokeStyle = face.front ? '#d6d5ffbd' : '#8a8ee380'; context.lineWidth = 0.85; context.stroke();
-  }
-  const glint = project(front[0]); glow(glint.x, glint.y, 35, '#d1aaff66');
-  drawOrbits(true);
 }
 
 type Scheduler = { request: (callback: (time: number) => void) => number; cancel: (id: number) => void };

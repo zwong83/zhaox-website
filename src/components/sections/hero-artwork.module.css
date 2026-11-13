@@ -1,15 +1,18 @@
-.scene { pointer-events: none; }
+.scene { pointer-events: none; isolation: isolate; }
 .canvas { display: block; width: 100%; height: 100%; }
-.caption { position: absolute; top: 8%; left: 30%; display: flex; align-items: center; gap: 0.6rem; color: #adadd0; font: 400 0.5rem var(--font-mono); letter-spacing: 0.17em; }
+.portraitFrame { position: absolute; inset: 7% 4% 10%; display: grid; place-items: center; }
+.portrait { position: relative; width: min(100%, 30rem); max-height: 100%; aspect-ratio: 1; }
+.avatar { object-fit: contain; mask-image: radial-gradient(ellipse at 50% 47%, #000 46%, #000c 63%, transparent 75%); }
+.caption { position: absolute; top: 4%; left: 12%; right: 5%; display: flex; align-items: center; gap: 0.6rem; color: #adadd0; font: 400 0.5rem var(--font-mono); letter-spacing: 0.12em; }
 .caption > span:last-child { margin-left: 2rem; color: #697895; }
 .motionToggle { position: absolute; right: 1.5rem; bottom: 1.25rem; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.6rem 0.875rem; border: 1px solid #8794c64d; border-radius: 2rem; background: #080d20cc; color: #bbc8e7; font: 400 0.625rem var(--font-mono); pointer-events: auto; cursor: pointer; }
 .motionToggle:hover { border-color: #ac9cff; color: #fff; }
 .motionToggle:disabled { cursor: default; color: #97a7c5; }
-.fallback { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, #6440c32e, transparent 65%); perspective: 700px; }
-.fallback[hidden] { display: none; }
-.fallback span { position: absolute; top: 18%; left: 32%; color: #a59cff; font: 750 clamp(8rem, 20vw, 17rem)/1 var(--font-sans); transform: rotateY(-25deg) rotateZ(8deg); text-shadow: 2px 2px #6151a9, 5px 5px #30336d, 0 0 60px #7a58ed50; }
-.fallback i { position: absolute; inset: 25% 15%; border: 1px solid #8c9bf19c; border-radius: 50%; transform: rotateX(65deg) rotateZ(-20deg); box-shadow: 0 0 30px #7666ec30; }
+@media (prefers-reduced-motion: reduce) {
+  .portrait { transform: none !important; }
+}
 @media (width < 56rem) {
+  .portraitFrame { inset: 10% 4% 12%; }
   .caption { top: 6%; left: 1.25rem; right: 1.25rem; font-size: 0.4375rem; }
   .caption > span:last-child { margin-left: auto; }
   .motionToggle { bottom: 0.25rem; right: 1.25rem; }
