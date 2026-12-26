@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section } from "@/components/ui/section";
+import { HoverSurface } from "@/components/ui/hover-surface";
 import { profile } from "@/content/profile";
 import styles from "./about.module.css";
 
@@ -12,14 +13,14 @@ export default function About() {
       <div className={styles.layout}>
         <div className={styles.intro}>
           <p className="eyebrow">About / {profile.role}</p>
-          <h1 id="about-title">Hi, I’m {profile.name}</h1>
+          <h1 id="about-title">Hi, I’m <span className="gradient-text">{profile.fullName}</span></h1>
           <p className="intro-description">{profile.summary}</p>
           <ul className={styles.focus} aria-label="Engineering focus areas">
             {profile.focusAreas.map(({ title }) => <li key={title}>{title}</li>)}
           </ul>
           <ButtonLink href="/projects" variant="secondary">View projects</ButtonLink>
         </div>
-        <section className={styles.approach} aria-labelledby="approach-title">
+        <HoverSurface className={styles.approach} role="region" aria-labelledby="approach-title">
           <p className="eyebrow">From product to system</p>
           <h2 id="approach-title">How I approach a product</h2>
           <ol>
@@ -33,7 +34,7 @@ export default function About() {
               </li>
             ))}
           </ol>
-        </section>
+        </HoverSurface>
       </div>
     </Section>
   );

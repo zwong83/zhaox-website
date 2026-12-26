@@ -17,4 +17,40 @@ export const experiments = [
     description: "What happens after a click? Walk a request through a browser, an API, a cache, and a database. Every step has a reason.",
     note: "A conceptual simulation, entirely in your browser. These nodes are illustrations, not connected services.",
   },
+  {
+    slug: "cache", number: "03", title: "Cache simulator", category: "Systems",
+    summary: "Balance the speed of a cache hit against the risk of showing an old value.",
+    description: "Read once, update the database, then read again. Adjust the lifetime and advance the clock to see the effect.",
+    note: "Time and response costs are simulated. Lifetime changes apply to the next cache fill.",
+  },
+  {
+    slug: "api-playground", number: "04", title: "API playground", category: "Backend",
+    summary: "Send a request for a sample order and inspect successful and failed responses.",
+    description: "Try order 101, an unknown number or an invalid ID. Compare the HTTP status and JSON body.",
+    note: "This mock API uses a local dataset. No requests leave your browser.",
+  },
+  {
+    slug: "database", number: "05", title: "Database explorer", category: "Data modelling",
+    summary: "Join customers and orders. See which rows survive when a customer has no purchases.",
+    description: "Change the join type and inspect the result. The two tables are linked by the customer ID.",
+    note: "The tables use fictional records shared with the API playground.",
+  },
+  {
+    slug: "design-system", number: "06", title: "Design system", category: "Interface design",
+    summary: "Tune the colours, spacing and corners of a product card. Inspect the CSS as you go.",
+    description: "Change one token at a time and watch the component update. Copy the CSS to reuse your settings.",
+    note: "The settings apply to the preview only.",
+  },
+  {
+    slug: "agent", number: "07", title: "Inside Ask ZhaoX", category: "Text retrieval",
+    summary: "Ask a question and trace the steps from keyword matching to a source.",
+    description: "See the retrieval process used by the site assistant. A higher similarity score means more overlap with a topic.",
+    note: "A local TF-IDF model ranks written answers by cosine similarity. Scores are not probabilities.",
+  },
+  {
+    slug: "product-builder", number: "08", title: "Product builder", category: "Product discovery",
+    summary: "Turn a short idea into a user journey, a risk to investigate and a success measure.",
+    description: "Try an appointment app, a marketplace, a habit tracker or a search assistant. Describe one task in plain English.",
+    note: "A local text classifier selects a starting template. Treat the proposed measure as a hypothesis.",
+  },
 ] as const;

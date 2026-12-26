@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./scroll-light-trail.module.css";
+import { useSiteMotion } from "@/components/layout/site-motion";
 
 export function ScrollLightTrail({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+  const { paused } = useSiteMotion();
 
   useEffect(() => {
     const element = root.current;
@@ -23,7 +25,7 @@ export function ScrollLightTrail({ children }: { children: ReactNode }) {
       const start = window.scrollY + bounds.top - window.innerHeight * 0.85;
       const pageEnd = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const end = Math.min(window.scrollY + bounds.bottom - window.innerHeight * 0.35, pageEnd);
-      const progress = preference.matches ? 1 : Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, end - start)));
+      const progress = paused || preference.matches ? 1 : Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, end - start)));
 
       element!.style.setProperty("--scroll-progress", String(progress));
       element!.dataset.reducedMotion = String(preference.matches);
@@ -55,7 +57,7 @@ export function ScrollLightTrail({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", schedule);
       preference.removeEventListener("change", schedule);
     };
-  }, []);
+  }, [paused]);
 
   return (
     <div ref={root} className={styles.journey} data-scroll-light="">

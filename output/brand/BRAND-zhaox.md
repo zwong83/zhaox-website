@@ -28,7 +28,7 @@ Positioning remains a full-stack software engineer with a product perspective. A
 | Decorative hero | `public/brand/futuristic-ai-hero.webp` |
 | Standalone transparent X | `public/brand/zhaox-mark.svg` |
 | Rounded app icon | `public/brand/zhaox-icon.svg` |
-| Circular social avatar | `public/brand/zhaox-avatar.svg` |
+| Face social avatar (displayed in a circle; JPG download) | `public/brand/zhaox-ai-avatar.jpg` |
 | Browser favicon | `src/app/icon.svg` |
 
 The brand gallery includes a wordmark, typography specimens, palette, social card composition, social avatar, and developer-theme application. It does not publish anything to social accounts.

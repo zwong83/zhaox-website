@@ -12,6 +12,10 @@ const routes = [
   ["/", 200],
   ["/about", 200],
   ["/projects", 200],
+  ["/projects/zhaox", 200],
+  ["/expertise", 200],
+  ["/writing/motion-controls", 200],
+  ...["api-playground", "cache", "database", "design-system", "agent", "product-builder"].map(id => ["/lab/" + id, 200]),
   ["/contact", 200],
   ["/brand", 200],
   ["/writing", 200],
@@ -34,7 +38,10 @@ for (const [path, expectedStatus] of routes) {
 }
 
 assert.match(responses.get("/"), /full-stack software engineer/i);
-assert.match(responses.get("/projects"), /No case studies yet/);
+assert.match(responses.get("/projects"), /href="\/projects\/zhaox"/);
+assert.match(responses.get("/projects/zhaox"), /Design trade-offs/);
+assert.match(responses.get("/writing"), /href="\/writing\/motion-controls"/);
+assert.match(responses.get("/expertise"), /Choose an area of expertise/);
 assert.match(responses.get("/writing"), /Writing/);
 assert.match(responses.get("/lab"), /Signal field/);
 assert.match(responses.get("/lab"), /System sketch/);

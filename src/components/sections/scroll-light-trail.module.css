@@ -46,11 +46,11 @@
   opacity: clamp(0, calc(var(--scroll-progress) * 8), 1);
 }
 
-.journey > ul { margin-top: 0; }
+.journey > ol { margin-top: 0; }
 .journey li {
   position: relative;
   border-top-color: transparent;
-  padding-top: 2rem;
+  padding-top: .75rem;
   background: radial-gradient(ellipse at 25% 0%, rgb(106 85 214 / calc(var(--card-progress, 0) * 0.12)), transparent 75%);
 }
 
@@ -97,7 +97,8 @@
     background: linear-gradient(transparent, #9c82ff66 45%, #b8faff);
   }
   .head { left: 50%; top: calc(var(--scroll-progress) * 100%); }
-  .journey li { padding-top: 1.5rem; }
+  .journey li { padding-top: .25rem; }
+  .journey li:not(:nth-child(3n+1))::after { display:none; }
   .journey li::after { top: 1.25rem; left: calc(-1.5rem - 4px); }
 }
 

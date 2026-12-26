@@ -1,3 +1,7 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; overflow: hidden; border: 1px solid #66619a80; border-radius: 1.5rem; background: #050914; box-shadow: 0 24px 70px -40px #7956ef80; }
+.heroCopy { min-width: 0; padding: clamp(1.5rem, 4vw, 3rem); }
+.heroCopy h1 { font-size: clamp(2.5rem, 4.3vw, 4rem); }
+.heroArtwork { position: relative; height: clamp(25rem, 39vw, 34rem); overflow: hidden; }
 .section { margin-top: clamp(3.5rem, 7vw, 6rem); }
 .sectionTitle { margin-bottom: 1.75rem; }
 .sectionTitle h2 { margin-top: 0.75rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.04em; }
@@ -29,6 +33,7 @@
 .brandCard p { margin-top: 1.5rem; font-size: 0.9375rem; line-height: 1.7; }
 .brandCard div > span { display: block; margin-top: 2rem; font: 400 0.5625rem var(--font-mono); letter-spacing: 0.15em; color: #a5b4fc; }
 .avatar { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem; text-align: center; }
+.avatarImage { width: 10rem; height: 10rem; object-fit: cover; border-radius: 50%; border: 1px solid #b49aff; box-shadow: 0 0 28px #8b5cf633; }
 .avatar p { font-size: 0.875rem; }
 .avatar a { font-size: 0.75rem; }
 .terminal { overflow: hidden; border: 1px solid #43516b; border-radius: 1.125rem; background: #080e18; }
@@ -38,6 +43,24 @@
 .purple { color: #c699ff; }
 .yellow { color: #e6d491; }
 .cyan { color: #81d9ef; }
+
+.logoPanel:focus-within, .brandCard:focus-within { border-color: var(--hover-border); box-shadow: var(--hover-glow); }
+@media (hover: hover) and (pointer: fine) {
+  .logoPanel:hover, .brandCard:hover { border-color: var(--hover-border); box-shadow: var(--hover-glow); }
+  .logoPanel:hover > img { filter: drop-shadow(0 0 14px #a78bfa80); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logoPanel, .brandCard { transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease; }
+  .logoPanel > img, .brandSculpture { transition: transform 350ms ease, filter 350ms ease; }
+  .logoPanel:focus-within, .brandCard:focus-within { transform: translateY(-4px); }
+  .logoPanel:focus-within > img { transform: scale(1.06) rotate(-4deg); }
+  .brandCard:focus-within .brandSculpture { transform: rotateY(-15deg) rotateZ(8deg); }
+  @media (hover: hover) and (pointer: fine) {
+    .logoPanel:hover, .brandCard:hover { transform: translateY(-4px); }
+    .logoPanel:hover > img { transform: scale(1.06) rotate(-4deg); }
+    .brandCard:hover .brandSculpture { transform: rotateY(-15deg) rotateZ(8deg); }
+  }
+}
 @media (width < 64rem) {
   .applicationGrid { grid-template-columns: 1.4fr 1fr; }
   .terminal { grid-column: 1 / -1; }
@@ -48,4 +71,8 @@
   .palette li:first-child { grid-column: span 2; }
   .typePanel { padding-inline: 1rem; }
   .avatar { padding-block: 1.5rem; }
+}
+@media (width < 56rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .heroArtwork { width: 100%; max-width: 34rem; height: clamp(24rem, 80vw, 32rem); justify-self: center; }
 }
