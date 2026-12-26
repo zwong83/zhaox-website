@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Section } from "@/components/ui/section";
+import { HoverSurface } from "@/components/ui/hover-surface";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Wordmark } from "@/components/layout/wordmark";
+import { HeroArtwork } from "@/components/sections/hero-artwork";
 import styles from "./brand.module.css";
 
 export const metadata: Metadata = { title: "Brand identity", description: "ZhaoX. — a Futuristic AI identity. Light, intelligence, and product engineering." };
@@ -23,17 +25,22 @@ export default function BrandPage() {
   return (
     <div className="interior-page">
       <Section aria-labelledby="brand-title">
-        <p className="eyebrow">ZhaoX. / Visual identity</p>
-        <h1 id="brand-title">An idea.<br /><span className="gradient-text">A future in motion.</span></h1>
-        <p className="intro-description">Futuristic AI, grounded in thoughtful engineering. A signature X, electric light, and a quiet canvas for ideas that become products.</p>
-        <ButtonLink href="/">Explore the homepage</ButtonLink>
+        <div className={styles.hero}>
+          <div className={styles.heroCopy}>
+            <p className="eyebrow">ZhaoX. / Visual identity</p>
+            <h1 id="brand-title">An idea.<br /><span className="gradient-text">A future in motion.</span></h1>
+            <p className="intro-description">Futuristic AI, grounded in thoughtful engineering. A signature X, electric light, and a quiet canvas for ideas that become products.</p>
+            <ButtonLink href="/">Explore the homepage</ButtonLink>
+          </div>
+          <HeroArtwork className={styles.heroArtwork} />
+        </div>
       </Section>
       <Section className={styles.section} aria-labelledby="logo-title">
         <div className={styles.sectionTitle}><p className="eyebrow">01 / Identity</p><h2 id="logo-title">One mark. Infinite possibility.</h2></div>
         <div className={styles.logoGrid}>
-          <div className={styles.logoPanel}><Image src="/brand/zhaox-mark.svg" width={90} height={90} alt="ZhaoX. crossing ribbon X symbol" /><p>X mark<span>The intersection of product and engineering.</span></p><a className="text-link" href="/brand/zhaox-mark.svg" download>Download SVG</a></div>
-          <div className={`${styles.logoPanel} ${styles.wordmarkPanel}`}><Wordmark /><p>Primary wordmark<span>Engineering the future, one idea at a time.</span></p></div>
-          <div className={styles.logoPanel}><Image src="/brand/zhaox-icon.svg" width={90} height={90} alt="ZhaoX. app icon on a dark rounded square" /><p>App icon<span>A distinct signature, even at the smallest scale.</span></p><a className="text-link" href="/brand/zhaox-icon.svg" download>Download SVG</a></div>
+          <HoverSurface className={styles.logoPanel}><Image src="/brand/zhaox-mark.svg" width={90} height={90} alt="ZhaoX. crossing ribbon X symbol" /><p>X mark<span>The intersection of product and engineering.</span></p><a className="text-link" href="/brand/zhaox-mark.svg" download>Download SVG</a></HoverSurface>
+          <HoverSurface className={`${styles.logoPanel} ${styles.wordmarkPanel}`}><Wordmark /><p>Primary wordmark<span>Engineering the future, one idea at a time.</span></p></HoverSurface>
+          <HoverSurface className={styles.logoPanel}><Image src="/brand/zhaox-icon.svg" width={90} height={90} alt="ZhaoX. app icon on a dark rounded square" /><p>App icon<span>A distinct signature, even at the smallest scale.</span></p><a className="text-link" href="/brand/zhaox-icon.svg" download>Download SVG</a></HoverSurface>
         </div>
       </Section>
       <Section className={styles.section} aria-labelledby="palette-title">
@@ -51,7 +58,11 @@ export default function BrandPage() {
         <div className={styles.sectionTitle}><p className="eyebrow">04 / In the world</p><h2 id="applications-title">A connected brand experience.</h2></div>
         <div className={styles.applicationGrid}>
           <div className={styles.brandCard}><span className={styles.brandSculpture} aria-hidden="true">X</span><div><Wordmark /><p>Engineering the future,<br />one idea at a time.</p><span>SOFTWARE · AI · PRODUCTS</span></div></div>
-          <div className={styles.avatar}><Image src="/brand/zhaox-avatar.svg" alt="ZhaoX. circular social avatar" width={144} height={144} /><p>Social avatar</p><a className="text-link" href="/brand/zhaox-avatar.svg" download>Download SVG</a></div>
+          <div className={styles.avatar}>
+            <Image className={styles.avatarImage} src="/brand/zhaox-ai-avatar.jpg" alt="Wong Zhao Xuan’s digital face avatar with cyan and violet light" width={160} height={160} />
+            <p>Social avatar</p>
+            <a className="text-link" href="/brand/zhaox-ai-avatar.jpg" download="ZhaoX-Social-Avatar.jpg">Download JPG</a>
+          </div>
           <div className={styles.terminal}><div className={styles.terminalBar}><span aria-hidden="true">● ● ●</span> zhaox / identity.ts</div><pre><code><span className={styles.purple}>const</span>{" brand = {\n  name: "}<span className={styles.yellow}>&quot;ZhaoX.&quot;</span>{",\n  perspective: "}<span className={styles.yellow}>&quot;Product&quot;</span>{",\n  craft: [\n    "}<span className={styles.cyan}>&quot;Software&quot;</span>{",\n    "}<span className={styles.cyan}>&quot;Systems&quot;</span>{",\n    "}<span className={styles.cyan}>&quot;Experiences&quot;</span>{"\n  ]\n};"}</code></pre></div>
         </div>
       </Section>

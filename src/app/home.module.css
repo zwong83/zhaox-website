@@ -1,11 +1,10 @@
-.home { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+.home { padding-block: clamp(1rem, 1.6vw, 1.5rem) clamp(3.5rem, 7vw, 6rem); }
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid #545081;
-  border-top: 0;
-  border-radius: 0 0 1.5rem 1.5rem;
+  border-radius: 1.5rem;
   background: #030712;
   box-shadow: 0 24px 90px -45px #525bef70, 0 1px 0 #9684e64d;
 }
@@ -38,11 +37,12 @@
   text-wrap: initial;
   color: #f6f7fb;
 }
-.title :global(.gradient-text) { background-image: linear-gradient(100deg, #b28afb, #a5a3ff); }
+.title :global(.gradient-text) { background-image: linear-gradient(105deg, #bd91ff, #9da7ff 35%, #7ae5fc 65%, #b59aff); }
 .description { max-width: min(48%, 33rem); margin-block: 1.5rem 1.75rem; font-size: 1rem; line-height: 1.75; color: #c3cadb; }
-.availability { margin-top: 1rem; color: #a7b2c6; font-size: 0.75rem; }
 .capabilities { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 2rem clamp(1.5rem, 5vw, 4.5rem) 2.5rem; background: linear-gradient(0deg, #090d1ce6, #090d1c66); }
-.capabilities li { display: flex; align-items: center; gap: 1rem; padding-inline: 1.75rem 0.5rem; border-left: 1px solid #7c83ba36; }
+.capabilities a { display:flex; align-items:center; gap:inherit; min-height:2.75rem; border-radius:.35rem; }
+.capabilities strong::after { content:" ↗"; color:#9b9ec8; font-size:.72em; }
+.capabilities li { gap: 1rem; padding-inline: 1.75rem 0.5rem; border-left: 1px solid #7c83ba36; }
 .capabilities li:first-child { padding-left: 0; border: 0; }
 .capabilities svg { flex-shrink: 0; color: #b5a3fa; }
 .capabilities strong { display: block; font-size: 1rem; font-weight: 600; }
@@ -50,13 +50,7 @@
 .focus { margin-top: clamp(3.5rem, 7vw, 6rem); }
 .focusIntro { display: flex; align-items: end; justify-content: space-between; gap: 2.5rem; }
 .focusHeading { margin-top: 1rem; font-size: clamp(1.75rem, 3vw, 2.625rem); font-weight: 620; letter-spacing: -0.045em; line-height: 1.2; }
-.focusHeading span { color: #8c96af; }
 .focusDescription { max-width: 28rem; color: var(--color-muted); font-size: 0.875rem; line-height: 1.8; }
-.focusList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; }
-.focusList li { border-top: 1px solid #69739e4d; padding-top: 1.5rem; }
-.focusIndex { color: #a58cfa; font: 400 0.6875rem var(--font-mono); }
-.focusList h3 { margin-top: 1.125rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.025em; }
-.focusList p { margin-top: 0.625rem; color: var(--color-muted); font-size: 0.875rem; line-height: 1.7; max-width: 20rem; }
 @media (width < 64rem) and (width >= 56rem) {
   .copy { padding-top: 4rem; padding-bottom: 4rem; min-height: 29rem; }
   .title { font-size: clamp(2rem, 4vw, 2.65rem); }
@@ -82,21 +76,20 @@
   .capabilities span { font-size: 0.625rem; }
   .capabilities svg { width: 24px; }
   .focusIntro { flex-direction: column; align-items: start; gap: 1.25rem; }
-  .focusList { gap: 1.25rem; }
 }
-@media (width < 40rem) {
-  .focusList { grid-template-columns: 1fr; }
-  .focusList li { display: grid; grid-template-columns: 2rem 1fr; align-items: baseline; gap: 1rem; }
-  .focusList h3 { margin-top: 0; }
-  .focusList p { max-width: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .artwork { animation: illuminate 1100ms ease-out both; }
+}
+@keyframes illuminate { from { opacity: 0.3; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .capabilities li:hover svg { color: #83e4f4; filter: drop-shadow(0 0 8px #67e8f980); }
+  .capabilities li:hover strong { color: #d6c8ff; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .copy { animation: arrive 700ms ease-out both; }
-  .artwork { animation: illuminate 1100ms ease-out both; }
-  @supports (animation-timeline: view()) {
-    .focusIntro { animation: surface-arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  .capabilities svg { transition: transform 240ms ease, filter 240ms ease, color 240ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .capabilities li:hover svg { transform: translateY(-3px) rotate(-5deg); }
   }
 }
-@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
-@keyframes illuminate { from { opacity: 0.3; } }
-@keyframes surface-arrive { from { translate: 0 28px; } to { translate: 0 0; } }

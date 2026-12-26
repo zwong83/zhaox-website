@@ -6,8 +6,10 @@
 }
 .introNote { max-width: 25rem; color: var(--color-muted); font-size: 1rem; line-height: 1.85; }
 .catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+.hoverCard { height: 100%; }
+.hoverCard .experimentCard:is(:hover, :focus-visible) { transform: none; }
 .experimentCard { display: block; height: 100%; overflow: hidden; border: 1px solid #4c4d70; border-radius: 1.25rem; background: #0a0f1c; }
-.experimentCard:hover, .experimentCard:focus-visible { border-color: #a092ec; box-shadow: 0 14px 45px -25px #7361e577; }
+.experimentCard:focus-visible { border-color: var(--hover-border); box-shadow: var(--hover-glow); }
 .cardVisual { position: relative; overflow: hidden; height: 17rem; background: radial-gradient(ellipse at 60% 70%, #37246144, transparent 70%), #070b16; border-bottom: 1px solid #46516c55; }
 .cardVisual > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cardVisual > span { position: absolute; z-index: 1; top: 1.5rem; left: 1.5rem; color: #aaa7d8; font: 400 0.625rem var(--font-mono); letter-spacing: 0.1em; }
@@ -101,7 +103,19 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .experimentCard { transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
-  .experimentCard:hover { transform: translateY(-3px); }
+  .cardVisual > svg, .cardTitle > span, .cardAction > span { transition: transform 300ms ease; }
+  .experimentCard:focus-visible { transform: translateY(-4px); }
+  .experimentCard:focus-visible .cardVisual > svg { transform: scale(1.04); }
+  .experimentCard:focus-visible .cardAction > span { transform: translateX(5px); }
+  @media (hover: hover) and (pointer: fine) {
+    .experimentCard:hover { transform: translateY(-4px); }
+    .experimentCard:hover .cardVisual > svg { transform: scale(1.04); }
+    .experimentCard:hover .cardTitle > span { transform: translate(3px, -3px); }
+    .experimentCard:hover .cardAction > span { transform: translateX(5px); }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .experimentCard:hover { border-color: var(--hover-border); box-shadow: var(--hover-glow); }
 }
 @media (forced-colors: active) {
   .graphNode rect { fill: Canvas; stroke: CanvasText; }

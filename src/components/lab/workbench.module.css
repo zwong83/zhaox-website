@@ -1,0 +1,20 @@
+.bench { display:grid; grid-template-columns:1fr 1.25fr; align-items:stretch; border:1px solid #54567e; border-radius:1.25rem; overflow:hidden; background:linear-gradient(120deg,#1b1938,#081122); }
+.bench > * { padding:clamp(1.25rem,4vw,3rem); min-width:0; overflow-wrap:anywhere; }
+.bench > :last-child { background:linear-gradient(140deg,#081027,#091828); border-left:1px solid #43486e; }
+.bench label,.bench small { display:block; color:#a9b9ff; font:500 .86rem/1.6 var(--font-mono); }
+.bench :is(textarea,input,select,pre) { display:block; padding:.8rem; border:1px solid #465681; background:#060d1a; color:white; width:100%; border-radius:.65rem; font-size:1rem; margin:.75rem 0 1.25rem; accent-color:#a098ff; }
+.bench input[type=range] { min-height:2.75rem; padding:0; cursor:pointer; }
+.bench button { min-height:2.8rem; padding:.7rem 1rem; font-weight:550; font-size:.9rem; border:1px solid #66699c; border-radius:.7rem; cursor:pointer; }
+.bench button[aria-pressed=true],.bench button:first-child:not([aria-pressed]),.bench form button { background:var(--button-gradient); }
+.bench button:hover { border-color:#71e7ff; }
+.bench button:disabled { opacity:.6; cursor:default; }
+.row { display:flex; flex-wrap:wrap; gap:.6rem; }
+.bench h2 { color:#8ceaff; font-size:clamp(1.35rem,2.5vw,2rem); font-weight:650; margin:.6rem 0 1.25rem; line-height:1.22; letter-spacing:-.04em; }
+.bench p { line-height:1.65; margin:.5rem 0 1.25rem; }
+.bench pre { color:#91dbff; white-space:pre-wrap; font-size:.85rem; user-select:all; }
+.bench table { width:100%; text-align:left; }
+.bench th,.bench td { padding:.5rem; border-bottom:1px solid #445776; }
+@media (max-width:48rem) {
+  .bench { grid-template-columns:1fr; }
+  .bench > :last-child { border:0; border-top:1px solid #43486e; }
+}

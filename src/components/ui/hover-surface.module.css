@@ -1,0 +1,48 @@
+.surface {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border-radius: 1.25rem;
+}
+
+/* The overlay never intercepts links or covers their focus outlines. */
+.surface::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--light-x, 50%) var(--light-y, 35%), #67e8f926, #a78bfa12 45%, transparent 75%);
+  box-shadow: inset 0 0 0 1px #c4b5fd99, inset 0 0 28px #8b5cf61c;
+  content: "";
+}
+.edge {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--light-x, 50%) var(--light-y, 35%), #cffafe, #b9a3ff 40%, transparent 80%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.surface:focus-within::after, .surface:focus-within > .edge { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .surface:hover::after, .surface:hover > .edge { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surface[data-pointer-active]:hover {
+    transform: perspective(1000px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
+  .surface { transition: transform 240ms ease-out, border-color 240ms ease, box-shadow 240ms ease; }
+  .surface::after, .edge { transition: opacity 240ms ease-out; }
+}
+
+@media (forced-colors: active) {
+  .surface::after, .edge { display: none; }
+}

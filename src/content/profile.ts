@@ -1,5 +1,9 @@
 export const profile = {
-  name: "ZhaoX.",
+  fullName: "Wong Zhao Xuan",
+  brandName: "ZhaoX.",
+  email: "wzhaoxuan08@gmail.com",
+  linkedin: "https://www.linkedin.com/in/wzhaoxuan08/",
+  github: "https://github.com/zwong83",
   role: "Full-stack software engineer",
   summary:
     "I start with what people need from a product and carry those needs through the user experience, backend engineering, and system design.",

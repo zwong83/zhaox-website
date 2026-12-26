@@ -36,7 +36,7 @@ export function WritingIndexView({ articles, filters, onFilterAction }: WritingI
         <button type="button" className={styles.clearButton} onClick={() => onFilterAction({ type: "clear" })} disabled={!hasFilters}>Clear filters</button>
       </div>
       {articles.length === 0 ? (
-        <div className={styles.empty}>
+        <div className={styles.empty} data-reveal="">
           <div className={styles.emptyMark} aria-hidden="true"><span /><span /><span /></div>
           <p className="eyebrow">A space for considered ideas</p>
           <h2>No articles published yet</h2>
@@ -52,7 +52,7 @@ export function WritingIndexView({ articles, filters, onFilterAction }: WritingI
       ) : (
         <ul className={styles.articleList} aria-label="Published articles">
           {results.map((article, index) => (
-            <li key={article.slug}>
+            <li key={article.slug} data-reveal="">
               <span className={styles.articleNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <div><div className={styles.listMetadata}><time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time><span>{article.topics.join(" · ")}</span></div>
                 <h2><Link href={`/writing/${article.slug}`}>{article.title}<span aria-hidden="true">↗</span></Link></h2>

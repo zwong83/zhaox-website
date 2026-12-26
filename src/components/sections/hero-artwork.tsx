@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useSiteMotion } from "@/components/layout/site-motion";
 import Image from "next/image";
 import { createHeroMotion, drawHeroScene } from "@/lib/hero-scene";
 import styles from "./hero-artwork.module.css";
@@ -9,9 +10,7 @@ export function HeroArtwork({ className }: { className: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const portrait = useRef<HTMLDivElement>(null);
   const controller = useRef<ReturnType<typeof createHeroMotion> | null>(null);
-  const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const [available, setAvailable] = useState(false);
+  const { paused, reduced } = useSiteMotion();
 
   useEffect(() => {
     const element = canvas.current;
@@ -36,15 +35,16 @@ export function HeroArtwork({ className }: { className: string }) {
       drawHeroScene(drawingContext, width, height, time, pointer);
       if (portrait.current) {
         const float = media.matches ? 0 : Math.sin(time * 0.6) * 5;
-        portrait.current.style.transform = `perspective(900px) translate3d(${pointer.x * 7}px, ${pointer.y * 4 + float}px, 0) rotateX(${-pointer.y * 2}deg) rotateY(${pointer.x * 3}deg)`;
+        portrait.current.style.transform = `perspective(900px) translate3d(${pointer.x * 13}px, ${pointer.y * 9 + float}px, 0) rotateX(${-pointer.y * 4}deg) rotateY(${pointer.x * 5}deg)`;
+        portrait.current.style.setProperty("--halo-x", `${50 + pointer.x * 28}%`);
+        portrait.current.style.setProperty("--halo-y", `${50 + pointer.y * 25}%`);
       }
     }, { request: callback => requestAnimationFrame(callback), cancel: id => cancelAnimationFrame(id) }, { paused: false, reduced: media.matches, visible: !document.hidden, inView: false });
     controller.current = motion;
-    setAvailable(true); setReduced(media.matches);
     const resize = new ResizeObserver(() => { size(); motion.redraw(); }); resize.observe(element);
     const intersection = new IntersectionObserver(entries => motion.update({ inView: entries[0].isIntersecting }), { threshold: 0 }); intersection.observe(element);
     const visibility = () => motion.update({ visible: !document.hidden });
-    const preference = () => { setReduced(media.matches); target.x = 0; target.y = 0; pointer.x = 0; pointer.y = 0; motion.update({ reduced: media.matches }); motion.redraw(); };
+    const preference = () => { target.x = 0; target.y = 0; pointer.x = 0; pointer.y = 0; motion.update({ reduced: media.matches }); motion.redraw(); };
     const surface = element.parentElement?.parentElement;
     const move = (event: PointerEvent) => {
       if (media.matches || event.pointerType !== "mouse") return;
@@ -62,6 +62,8 @@ export function HeroArtwork({ className }: { className: string }) {
     };
   }, []);
 
+  useEffect(() => { controller.current?.update({ paused }); }, [paused]);
+
   return (
     <div className={`${className} ${styles.scene}`} data-motion={reduced ? "reduced" : paused ? "paused" : "playing"}>
       <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
@@ -71,7 +73,6 @@ export function HeroArtwork({ className }: { className: string }) {
         </div>
       </div>
       <div className={styles.caption} aria-hidden="true"><span className="signal-dot" />ZHAOX. / DIGITAL SELF<span>HUMAN × TECHNOLOGY</span></div>
-      {available && <button type="button" className={styles.motionToggle} disabled={reduced} aria-label={reduced ? "Visual motion disabled by reduced-motion preference" : paused ? "Resume visual motion" : "Pause visual motion"} onClick={() => { const next = !paused; setPaused(next); controller.current?.update({ paused: next }); }}><span aria-hidden="true">{reduced || paused ? "▷" : "Ⅱ"}</span>{reduced ? "Still mode" : paused ? "Motion off" : "Motion on"}</button>}
     </div>
   );
 }
